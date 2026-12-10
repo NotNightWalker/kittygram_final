@@ -12,6 +12,7 @@ services:
 
   backend:
     build: ./backend/
+    image: mumulatik/kittygram_backend:latest
     env_file: .env
     depends_on:
       - db
@@ -21,12 +22,14 @@ services:
 
   frontend:
     build: ./frontend/
+    image: mumulatik/kittygram_frontend:latest
     command: cp -r /app/build/. /static/
     volumes:
       - static:/static
 
   gateway:
     build: ./nginx/
+    image: mumulatik/kittygram_gateway:latest 
     ports:
       - 9000:80
     depends_on:
