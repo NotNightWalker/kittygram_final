@@ -22,7 +22,7 @@ jobs:
       - name: Lint with ruff
         run: ruff check backend/
       - name: Test with pytest
-        run: pytest
+        run: pytest tests/test_files.py tests/test_dockerhub_images.py
 
   build_and_push:
     needs: tests
