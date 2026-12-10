@@ -20,7 +20,7 @@ jobs:
           pip install ruff
           pip install -r backend/requirements.txt
       - name: Lint with ruff
-        run: ruff backend/
+        run: ruff check backend/
       - name: Test with pytest
         run: pytest
 
